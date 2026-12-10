@@ -140,7 +140,7 @@ export default function Gallery() {
 
         {/* Header */}
         <div className="text-center mb-10 reveal">
-          <span className="inline-block bg-brand-500/20 border border-brand-500/30 text-brand-400 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+          <span className="inline-block bg-brand-100 dark:bg-brand-500/20 border border-brand-200 dark:border-brand-500/30 text-brand-600 dark:text-brand-400 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
             Gallery
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mb-2">
