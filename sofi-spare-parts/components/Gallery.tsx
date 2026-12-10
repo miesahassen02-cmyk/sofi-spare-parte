@@ -109,6 +109,14 @@ export default function Gallery() {
     setCurrent((c) => (c + 1) % filtered.length);
   }, [filtered.length]);
 
+  // Auto-advance every 2 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((c) => (c + 1) % filtered.length);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [filtered.length]);
+
   const handleFilterChange = (f: Category) => {
     setActiveFilter(f);
     setCurrent(0);
@@ -126,7 +134,7 @@ export default function Gallery() {
     <section
       id="gallery"
       ref={sectionRef}
-      className="section-padding bg-gray-950 overflow-hidden"
+      className="section-padding bg-white dark:bg-gray-950 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
 
@@ -135,10 +143,10 @@ export default function Gallery() {
           <span className="inline-block bg-brand-500/20 border border-brand-500/30 text-brand-400 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
             Gallery
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-white mb-2">
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mb-2">
             Our Shop &amp; Products
           </h2>
-          <p className="text-gray-400 text-base max-w-xl mx-auto">
+          <p className="text-gray-500 dark:text-gray-400 text-base max-w-xl mx-auto">
             Browse our shop photos and product images.
           </p>
         </div>
@@ -152,7 +160,7 @@ export default function Gallery() {
               className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200
                 ${activeFilter === f
                   ? "brand-gradient text-white shadow-md shadow-brand-500/30"
-                  : "bg-gray-800 text-gray-400 border border-gray-700 hover:border-brand-500 hover:text-white"
+                  : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:border-brand-500 hover:text-brand-600 dark:hover:text-white"
                 }`}
             >
               {f}
@@ -187,9 +195,9 @@ export default function Gallery() {
             onClick={prev}
             aria-label="Previous"
             className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-40
-                       w-11 h-11 bg-white/10 hover:bg-brand-500 border border-white/20
+                       w-11 h-11 bg-gray-200/80 dark:bg-white/10 hover:bg-brand-500 border border-gray-300 dark:border-white/20
                        hover:border-brand-500 rounded-full flex items-center justify-center
-                       text-white transition-all duration-200 hover:scale-110"
+                       text-gray-700 dark:text-white hover:text-white transition-all duration-200 hover:scale-110"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -197,9 +205,9 @@ export default function Gallery() {
             onClick={next}
             aria-label="Next"
             className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40
-                       w-11 h-11 bg-white/10 hover:bg-brand-500 border border-white/20
+                       w-11 h-11 bg-gray-200/80 dark:bg-white/10 hover:bg-brand-500 border border-gray-300 dark:border-white/20
                        hover:border-brand-500 rounded-full flex items-center justify-center
-                       text-white transition-all duration-200 hover:scale-110"
+                       text-gray-700 dark:text-white hover:text-white transition-all duration-200 hover:scale-110"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -215,14 +223,14 @@ export default function Gallery() {
               className={`rounded-full transition-all duration-200
                 ${i === current
                   ? "w-6 h-2 bg-brand-500"
-                  : "w-2 h-2 bg-gray-600 hover:bg-gray-400"
+                  : "w-2 h-2 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-400"
                 }`}
             />
           ))}
         </div>
 
         {/* Counter */}
-        <p className="text-center text-gray-500 text-sm mt-3">
+        <p className="text-center text-gray-400 dark:text-gray-500 text-sm mt-3">
           {current + 1} / {filtered.length}
         </p>
       </div>
