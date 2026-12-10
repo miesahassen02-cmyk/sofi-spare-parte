@@ -4,7 +4,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { MessageCircle } from "lucide-react";
 import { WHATSAPP_HREF } from "@/constants/business";
 
-interface Category {
+interface Category{
   icon: string;
   tag: string;
   title: string;

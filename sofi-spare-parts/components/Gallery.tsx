@@ -140,7 +140,7 @@ export default function Gallery() {
 
         {/* Header */}
         <div className="text-center mb-10 reveal">
-          <span className="inline-block bg-brand-100 dark:bg-brand-500/20 border border-brand-200 dark:border-brand-500/30 text-brand-600 dark:text-brand-400 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+          <span className="inline-block bg-brand-500/20 border border-brand-500/30 text-brand-400 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
             Gallery
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mb-2">
@@ -205,9 +205,9 @@ export default function Gallery() {
             onClick={next}
             aria-label="Next"
             className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40
-                       w-11 h-11 bg-gray-200/80 dark:bg-white/10 hover:bg-brand-500 border border-gray-300 dark:border-white/20
+                       w-11 h-11 bg-white/10 hover:bg-brand-500 border border-white/20
                        hover:border-brand-500 rounded-full flex items-center justify-center
-                       text-gray-700 dark:text-white hover:text-white transition-all duration-200 hover:scale-110"
+                       text-white transition-all duration-200 hover:scale-110"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -223,14 +223,14 @@ export default function Gallery() {
               className={`rounded-full transition-all duration-200
                 ${i === current
                   ? "w-6 h-2 bg-brand-500"
-                  : "w-2 h-2 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-400"
+                  : "w-2 h-2 bg-gray-600 hover:bg-gray-400"
                 }`}
             />
           ))}
         </div>
 
         {/* Counter */}
-        <p className="text-center text-gray-400 dark:text-gray-500 text-sm mt-3">
+        <p className="text-center text-gray-500 text-sm mt-3">
           {current + 1} / {filtered.length}
         </p>
       </div>
